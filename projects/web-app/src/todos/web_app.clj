@@ -63,14 +63,14 @@
        (POST "/add-todo" req
          (let [todo-text (get-in req [:form-params "todo-text"])]
            (add-todo todo-text)
-           {:status 200
-            :body (render-main-page)}))
+           {:status 302
+            :headers {"Location" "/"}}))
 
        (POST "/mark-done" req
          (let [todo-id (parse-long (get-in req [:form-params "todo-id"]))]
            (mark-todo-done todo-id)
-           {:status 200
-            :body (render-main-page)})))
+           {:status 302
+            :headers {"Location" "/"}})))
       wrap-params
       (wrap-resource "/")))
 
